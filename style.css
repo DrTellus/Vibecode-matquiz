@@ -1,0 +1,152 @@
+
+:root{
+  --hue:210;
+  --bg: hsl(var(--hue) 30% 96%);
+  --bg-elev: hsl(var(--hue) 30% 98% / 0.8);
+  --fg: hsl(var(--hue) 15% 12%);
+  --muted: hsl(var(--hue) 10% 35%);
+  --primary: hsl(var(--hue) 80% 45%);
+  --primary-weak: hsl(var(--hue) 80% 45% / .12);
+  --ok: hsl(140 60% 38%);
+  --bad: hsl(0 70% 45%);
+  --card: hsl(var(--hue) 30% 100% / 0.8);
+  --border: hsl(var(--hue) 20% 80%);
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: hsl(var(--hue) 15% 10%);
+    --bg-elev: hsl(var(--hue) 15% 15% / 0.6);
+    --fg: hsl(var(--hue) 20% 92%);
+    --muted: hsl(var(--hue) 10% 70%);
+    --card: hsl(var(--hue) 20% 12% / 0.6);
+    --border: hsl(var(--hue) 10% 30%);
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+  color: var(--fg);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, hsl(var(--hue) 70% 60% / .15), transparent),
+    radial-gradient(1000px 600px at 110% -20%, hsl(var(--hue) 80% 50% / .12), transparent),
+    var(--bg);
+}
+
+.app-header, .app-footer{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: .8rem 1rem;
+  position: sticky;
+  top:0;
+  backdrop-filter: blur(6px);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  z-index: 5;
+}
+.app-footer{
+  bottom:0; top: auto; border-top:1px solid var(--border); border-bottom:none;
+}
+
+.container{max-width:1100px; margin: 1rem auto; padding: 0 1rem;}
+.screen.hidden{display:none}
+.row{display:grid; grid-template-columns: repeat(12, 1fr)}
+.g2{gap:1rem}
+.card{
+  grid-column: span 6;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 4px 20px hsl(var(--hue) 10% 10% / .08);
+}
+.card h3{margin-top:0}
+.table-wrap{overflow:auto; border:1px solid var(--border); border-radius:12px}
+.table{width:100%; border-collapse: collapse; font-size:.95rem}
+.table th,.table td{padding:.6rem; border-bottom:1px solid var(--border); vertical-align:top}
+.table th{ text-align:left; white-space:nowrap }
+
+.top-controls{display:flex; gap:.5rem; align-items:center}
+.theme{display:flex; gap:.5rem; align-items:center}
+
+button, select, input[type="file"]{
+  font: inherit;
+  padding:.6rem .9rem;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background: white;
+  color: var(--fg);
+}
+select{background: var(--card)}
+button.primary{ background: var(--primary); color:white; border:none}
+button.secondary{ background: var(--primary-weak); color:var(--fg)}
+button.ghost{ background: transparent }
+button.danger{ background: hsl(0 70% 45% / .12); color: hsl(0 70% 45%)}
+button:focus-visible, select:focus-visible{ outline: 3px solid hsl(var(--hue) 80% 45% / .6); outline-offset:2px}
+.btn-row{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.6rem}
+
+.muted{color: var(--muted)}
+.small{font-size:.9rem}
+.options{display:grid; gap:.6rem; margin:.8rem 0}
+.option-btn{
+  text-align:left; width:100%;
+  background: white;
+  border:1px solid var(--border);
+  border-radius:12px; padding: .8rem;
+}
+.option-btn.correct{ border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok) inset}
+.option-btn.wrong{ border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad) inset}
+.feedback{min-height:1.4rem; margin-top:.4rem}
+.feedback .ok{ color: var(--ok) }
+.feedback .bad{ color: var(--bad) }
+
+.quiz-meta{display:flex; gap:1rem; align-items:center; margin:.5rem 0}
+.kbd, kbd{background: var(--bg-elev); border:1px solid var(--border); padding:.1rem .3rem; border-radius:6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+
+@media (max-width: 800px){
+  .card{ grid-column: span 12 }
+  .app-header{ flex-direction: column; gap:.4rem; align-items:flex-start }
+  .top-controls{ width:100%; justify-content:space-between }
+}
+/* --- Quiz-alternativer --- */
+.option-btn{
+  background-color:#fff;     /* lys bakgrunn for lesbarhet */
+  color:#000;                 /* mørk tekst */
+  border:2px solid var(--primary, #3a3a3a);
+  padding:0.8rem 1rem;
+  margin:0.5rem 0;
+  border-radius:10px;
+  width:100%;
+  text-align:left;
+  font-size:1rem;
+  line-height:1.35;
+  cursor:pointer;
+  /* sørg for at fargen ikke “tones ned” i dark mode */
+  filter:none;
+}
+.option-btn:hover{ background:#f3f3f3; }
+
+.option-btn.correct{
+  background:#2e7d32;   /* grønn */
+  color:#fff;
+  border-color:#2e7d32;
+}
+.option-btn.wrong{
+  background:#c62828;   /* rød */
+  color:#fff;
+  border-color:#c62828;
+}
+
+/* Små (A)(B)(C)(D)-labels inne i knappen */
+.option-btn .muted.small{
+  opacity:.8;
+  font-weight:600;
+  margin-right:.3rem;
+}
+
+/* “Kilde”-knapp i knapperekken */
+#sourceBtn{
+  margin-left:.5rem;
+}

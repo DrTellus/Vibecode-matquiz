@@ -1,0 +1,174 @@
+
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diskret matematikk – Quiz (offline)</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="color-scheme" content="light dark">
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <h1 id="app-title">Diskret matematikk – Quiz</h1>
+    <nav aria-label="Hovedmeny" class="top-controls">
+      <button id="toMenuBtn" class="ghost" aria-controls="screen-menu">Til meny</button>
+      <button id="toOverviewBtn" class="ghost" aria-controls="screen-overview">Oversikt</button>
+      <div class="theme">
+        <label for="hueRange">Fargetone</label>
+        <input id="hueRange" type="range" min="0" max="360" value="210" />
+        <button id="themeToggle" class="ghost" aria-pressed="false" title="Lys/Mørk">Lys/Mørk</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <!-- MENU -->
+    <section id="screen-menu" class="screen" aria-labelledby="menu-title">
+      <h2 id="menu-title">Meny</h2>
+      <p class="muted">Lastet bank: <span id="bank-status" aria-live="polite">…</span></p>
+
+      <div class="row g2">
+        <div class="card">
+          <h3>Start quiz</h3>
+          <label for="topic">Tema</label>
+          <select id="topic" aria-describedby="topicHelp"></select>
+          <small id="topicHelp" class="muted">
+            Antall spørsmål per tema vises i parentes.
+          </small>
+          <div class="btn-row">
+            <button id="startBtn" class="primary">Start quiz</button>
+            <button id="quick10" class="ghost" title="Start raskt med valgt tema">Rask start</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Spørsmålsbank</h3>
+          <div class="btn-row">
+            <input id="importBank" type="file" accept="application/json" aria-label="Importer bank (JSON)" />
+            <button id="exportBank" class="ghost">Eksporter bank</button>
+            <button id="reloadBank" class="ghost">Last dm_spm_bank.json</button>
+          </div>
+          <p class="small muted">Banken lastes ved oppstart via <code>dm_spm_bank.json</code> hvis tilstede. Ellers brukes en innebygd fallback kun for visning.</p>
+        </div>
+
+        <div class="card">
+          <h3>Resultater</h3>
+          <div class="btn-row">
+            <button id="exportCSV" class="ghost">Eksporter resultater (CSV)</button>
+            <button id="resetResults" class="danger">Nullstill resultater</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Pakk & del</h3>
+          <button id="downloadZip" class="ghost">Last ned ZIP</button>
+          <p class="small muted">Pakker siden, gjeldende spørsmålsbank i minnet og en README.txt i en ZIP – helt offline.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Hurtigtaster</h3>
+        <ul class="muted small">
+          <li><kbd>1–4</kbd> svaralternativer A–D (håndterer færre)</li>
+          <li><kbd>N</kbd> neste, <kbd>S</kbd> hopp over, <kbd>Enter</kbd> bekreft der det gir mening</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen hidden" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz</h2>
+      <div class="quiz-meta">
+        <div aria-live="polite">Oppgave <span id="qIndex">1</span>/10</div>
+        <div aria-live="polite">Poeng: <span id="score">0</span></div>
+        <div> Tema: <span id="activeTopic"></span></div>
+      </div>
+
+      <article id="qCard" class="card" aria-live="polite">
+        <h3 id="qText">Spørsmålstekst</h3>
+        <div id="qOptions" class="options" role="group" aria-label="Svaralternativer"></div>
+        <div class="btn-row">
+          <button id="skipBtn" class="ghost" aria-label="Hopp over spørsmålet (registreres som blankt)">Hopp over</button>
+          <button id="nextBtn" class="secondary" disabled>Neste</button>
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen hidden" aria-labelledby="result-title">
+      <h2 id="result-title">Resultat</h2>
+      <p>Du fikk <strong id="finalScore">0</strong> av <strong id="finalTotal">10</strong>.</p>
+      <div class="btn-row">
+        <button id="saveAttempt" class="primary">Lagre forsøk</button>
+        <button id="backToMenu" class="ghost">Til meny</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="fasitTable" class="table" aria-describedby="fasitCaption">
+          <caption id="fasitCaption" class="muted">Fasit (vises etter runden – ikke underveis)</caption>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Spørsmål</th>
+              <th>Ditt svar</th>
+              <th>Riktig</th>
+              <th>Kilde (fil, side, sitat)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="screen-overview" class="screen hidden" aria-labelledby="overview-title">
+      <h2 id="overview-title">Oversikt</h2>
+      <div class="row g2">
+        <div class="card">
+          <h3>Gjennomsnitt per tema</h3>
+          <canvas id="barChart" width="800" height="300" role="img" aria-label="Søylediagram gjennomsnitt per tema"></canvas>
+        </div>
+        <div class="card">
+          <h3>Siste 30 forsøk</h3>
+          <canvas id="lineChart" width="800" height="300" role="img" aria-label="Linje for siste 30 forsøk"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Alle forsøk</h3>
+        <div class="table-wrap">
+          <table id="attemptsTable" class="table">
+            <thead>
+              <tr><th>Tidspunkt</th><th>Tema</th><th>Poeng</th><th>Totalt</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p class="muted small">Alt innhold er offline. Ingen CDN. © 2025</p>
+  </footer>
+
+  <!-- Inline fallback bank (kun om dm_spm_bank.json ikke finnes). Ikke endre dataformatet. -->
+  <script>
+    window.FallbackBank = {
+      "Kapittel 1 (eksempel)": [
+      {
+        "id": "demo-001",
+        "q": "Dette er et eksempelspørsmål (bruk dm_spm_bank.json for ekte data).",
+        "options": ["A", "B", "C", "D"],
+        "answer": 0,
+        "source": { "file":"bok.pdf", "page":1, "quote":"Kort sitat." }
+      }
+    ]
+    };
+  </script>
+
+  <script src="zipper.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

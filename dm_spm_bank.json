@@ -1,0 +1,49 @@
+{
+  "Kapittel 1 – Utsagnslogikk": [
+    {"kind":"template","family":"de_morgan_and","count":20, "source":{"file":"Epp","page":"Kap 1","quote":"De Morgan"}},
+    {"kind":"template","family":"de_morgan_or","count":20,  "source":{"file":"Epp","page":"Kap 1"}},
+    {"kind":"template","family":"implication_truth","count":20,"source":{"file":"Epp","page":"Kap 1"}},
+    {"kind":"template","family":"contrapositive","count":20, "source":{"file":"Epp","page":"Kap 1"}},
+    {"kind":"template","family":"necessary_sufficient","count":20,"source":{"file":"Epp","page":"Kap 1"}},
+    {"kind":"template","family":"inference_rules","count":20,"source":{"file":"Epp","page":"Kap 1"}}
+  ],
+  "Kapittel 2 – Mengder, relasjoner, funksjoner": [
+    {"kind":"template","family":"set_ops","count":30,       "source":{"file":"Epp","page":"Kap 2"}},
+    {"kind":"template","family":"relations_props","count":30,"source":{"file":"Epp","page":"Kap 2"}},
+    {"kind":"template","family":"functions_basic","count":30,"source":{"file":"Epp","page":"Kap 2"}}
+  ],
+  "Kapittel 3 – Telling og kombinatorikk": [
+    {"kind":"template","family":"counting_basic","count":60,"source":{"file":"Epp","page":"Kap 3"}},
+    {"kind":"template","family":"binomial","count":30,      "source":{"file":"Epp","page":"Kap 3"}}
+  ],
+  "Kapittel 4 – Sannsynlighet (grunnleggende)": [
+    {"kind":"template","family":"prob_basic","count":80,    "source":{"file":"Epp","page":"Kap 4"}}
+  ],
+  "Kapittel 5 – Grafer: definisjoner": [
+    {"kind":"template","family":"graph_defs","count":90,    "source":{"file":"Epp","page":"Kap 5"}}
+  ],
+  "Kapittel 6 – Trær": [
+    {"kind":"template","family":"trees_props","count":90,   "source":{"file":"Epp","page":"Kap 6"}}
+  ],
+  "Kapittel 7 – Grafalgoritmer (Euler/Hamilton)": [
+    {"kind":"template","family":"graph_alg","count":90,     "source":{"file":"Epp","page":"Kap 7"}}
+  ],
+  "Kapittel 8 – Kvantorer og predikatlogikk": [
+    {"kind":"template","family":"neg_quantifiers_forall","count":60,"source":{"file":"Epp","page":"Kap 8"}},
+    {"kind":"template","family":"neg_quantifiers_exists","count":60,"source":{"file":"Epp","page":"Kap 8"}}
+  ],
+  "Kapittel 9 – Bevismetoder (kontrapos./moteksempel)": [
+    {"kind":"template","family":"contrapositive","count":60,"source":{"file":"Epp","page":"Kap 9"}},
+    {"kind":"template","family":"inference_rules","count":60,"source":{"file":"Epp","page":"Kap 9"}}
+  ],
+  "Kapittel 10 – Tallteori (enkel)": [
+    {"kind":"template","family":"implication_truth","count":40,"source":{"file":"Epp","page":"Kap 10"}},
+    {"kind":"template","family":"necessary_sufficient","count":40,"source":{"file":"Epp","page":"Kap 10"}}
+  ],
+  "Kapittel 11 – Relasjoner (fordypning)": [
+    {"kind":"template","family":"relations_props","count":80,"source":{"file":"Epp","page":"Kap 11"}}
+  ],
+  "Kapittel 12 – Funksjoner (fordypning)": [
+    {"kind":"template","family":"functions_basic","count":80,"source":{"file":"Epp","page":"Kap 12"}}
+  ]
+}
